@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>API Tareas</title>
+</head>
+<body>
+
+<h1>Tareas</h1>
+
+<ul id="lista"></ul>
+
+<input id="titulo" placeholder="Nueva tarea">
+<button onclick="crear()">Crear</button>
+
+<script>
+const url = "https://localhost:5001/api/tareas";
+
+async function cargar() {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    data.forEach(t => {
+      lista.innerHTML += `<li>${t.titulo}</li>`;
+    });
+
+  } catch (err) {
+    alert("Error cargando datos");
+  }
+}
+
+async function crear() {
+  try {
+    const titulo = document.getElementById("titulo").value;
+
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ titulo, completada: false })
+    });
+
+    cargar();
+  } catch (err) {
+    alert("Error al crear");
+  }
+}
+
+cargar();
+</script>
+
+</body>
+</html>
